@@ -1,0 +1,10 @@
+### 登录模块
+
+POST http://localhost:1000/common/login
+Content-Type: application/json
+
+{
+  "password": "123456",
+  "type": "ADMIN",
+  "username": "admin"
+}

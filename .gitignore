@@ -1,0 +1,7 @@
+### CUSTOM ###
+application-local.yml
+
+.idea/
+target/
+
+web/node_modules/
