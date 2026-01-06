@@ -24,6 +24,36 @@ public class UserServiceImpl implements UserService {
         return userMapper.list();
     }
 
+    /**
+     * 根据 用户名 查询
+     * @param username
+     * @return
+     */
+    @Override
+    public User selectByUsername(String username) {
+        return userMapper.selectByUsername(username);
+    }
+
+    /**
+     * 根据 唯一 ID 查询
+     * @param id
+     * @return
+     */
+    @Override
+    public User selectById(Integer id) {
+        return userMapper.selectById(id);
+    }
+
+    /**
+     * 根据 电话号码 查询
+     * @param tel
+     * @return
+     */
+    @Override
+    public User selectByTel(String tel) {
+        return userMapper.selectByTel(tel);
+    }
+
     @Override
     public CurrentUserDTO login(String username, String password) {
         return null;
@@ -54,8 +84,4 @@ public class UserServiceImpl implements UserService {
 
     }
 
-    @Override
-    public Object selectById(Integer id) {
-        return null;
-    }
 }

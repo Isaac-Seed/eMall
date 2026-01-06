@@ -11,7 +11,35 @@ import java.util.List;
 
 public interface UserMapper {
 
+    /**
+     * 查询全部
+     * @return
+     */
     @Select("select * from user")
     List<User> list();
+
+    /**
+     * 根据 用户名 查询
+     * @param username
+     * @return
+     */
+    @Select("select * from user where username like concat('%',#{username},'%')")
+    User selectByUsername(String username);
+
+    /**
+     * 根据 唯一 ID 查询
+     * @param id
+     * @return
+     */
+    @Select("select * from user where id = #{id}")
+    User selectById(Integer id);
+
+    /**
+     * 根据 电话号码 查询
+     * @param tel
+     * @return
+     */
+    @Select("select * from user where tel = #{tel}")
+    User selectByTel(String tel);
 
 }
