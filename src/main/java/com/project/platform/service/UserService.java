@@ -1,11 +1,24 @@
 package com.project.platform.service;
 
 import com.project.platform.entity.User;
+import com.project.platform.vo.PageVO;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
 
 public interface UserService extends CommonService {
+
+    /**
+     * 分页模糊查询
+     * @param query
+     * @param pageNum
+     * @param pageSize
+     * @return
+     */
+    PageVO<User> page(Map<String, Object> query,
+                      Integer pageNum,
+                      Integer pageSize);
 
     /**
      * 列表返回
@@ -47,4 +60,10 @@ public interface UserService extends CommonService {
      */
     void updateById(User user);
 
+    /**
+     * 按 id 删除用户（支持对多个用户操作）
+     * @param ids
+     * @return
+     */
+    void removeById(List<Integer> ids);
 }

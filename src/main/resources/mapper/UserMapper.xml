@@ -2,6 +2,38 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.project.platform.mapper.UserMapper">
 
+    <!--分页查询用户信息-->
+    <select id="queryPage" resultType="com.project.platform.entity.User">
+        select `user`.*
+        from `user`
+        <!-- 引入查询条件 -->
+        <include refid="queryConditions" />
+        order by `user`.id desc
+        <!-- 分页限制（起始位置，每页大小） -->
+        limit #{offset},#{pageSize}
+    </select>
+
+    <!--查询符合条件的数据总数-->
+    <select id="queryCount" resultType="int">
+        select count(`user`.id) from `user`
+        <include refid="queryConditions"/>
+    </select>
+
+    <!--定义查询条件-->
+    <sql id="queryConditions">
+        <where>
+            <if test="query.username != null and query.username.trim() != ''">
+                and `user`.username like concat ('%',#{query.username},'%')
+            </if>
+            <if test="query.tel != null and query.username.trim() != ''">
+                and `user`.tel like concat ('%',#{query.tel},'%')
+            </if>
+            <if test="query.status != null and query.username.trim() != ''">
+                and `user`.status like concat ('%',#{query.status},'%')
+            </if>
+        </where>
+    </sql>
+
 <!--
 parameterType="xxx"   指定操作参数的实体类型
 useGeneratedKeys="true/false"    开启主键的自动生成
@@ -16,15 +48,15 @@ suffixOverrides="," 自动清除末尾的 ,
 
     <!--插入-->
     <insert id="insert" parameterType="com.project.platform.entity.User" useGeneratedKeys="true" keyProperty="id">
-        insert into user
+        insert into `user`
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="username != null">username,</if>
-            <if test="password != null">password,</if>
+            <if test="password != null">`password`,</if>
             <if test="nickname != null">nickname,</if>
             <if test="avatarUrl != null">avatar_url,</if>
             <if test="tel != null">tel,</if>
             <if test="email != null">email,</if>
-            <if test="status != null">status,</if>
+            <if test="status != null">`status`,</if>
             <if test="createTime != null">create_time,</if>
         </trim>
         values
@@ -40,14 +72,15 @@ suffixOverrides="," 自动清除末尾的 ,
         </trim>
     </insert>
 
+    <!--更新-->
     <update id="updateById" parameterType="com.project.platform.entity.User">
-        update user
+        update `user`
         <set>
             <if test="username != null">
                 username = #{username},
             </if>
             <if test="password != null">
-                password = #{password},
+                `password` = #{password},
             </if>
             <if test="nickname != null">
                 nickname = #{nickname},
@@ -62,7 +95,7 @@ suffixOverrides="," 自动清除末尾的 ,
                 email = #{email},
             </if>
             <if test="status != null">
-                status = #{status},
+                `status` = #{status},
             </if>
             <if test="createTime != null">
                 create_time = #{createTime},
@@ -70,5 +103,14 @@ suffixOverrides="," 自动清除末尾的 ,
         </set>
         where id = #{id}
     </update>
+
+    <!--删除-->
+    <delete id="removeById">
+        delete from `user`
+        where id in
+        <foreach item="id" collection="list" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </delete>
 
 </mapper>

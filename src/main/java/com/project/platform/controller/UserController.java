@@ -2,6 +2,7 @@ package com.project.platform.controller;
 
 import com.project.platform.entity.User;
 import com.project.platform.service.UserService;
+import com.project.platform.vo.PageVO;
 import com.project.platform.vo.ResponseVO;
 import jakarta.annotation.Resource;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.HandlerMapping;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/user")
@@ -19,6 +21,21 @@ public class UserController {
     @Autowired
     private HandlerMapping resourceHandlerMapping;
 
+    /**
+     * 分页模糊查询
+     * @param query
+     * @param pageNum
+     * @param pageSize
+     * @return
+     */
+    @GetMapping("page")
+    public ResponseVO<PageVO<User>> page(@RequestParam Map<String, Object> query,
+                                         @RequestParam(defaultValue = "1") Integer pageNum,
+                                         @RequestParam(defaultValue = "10") Integer pageSize)
+    {
+        PageVO<User> page = userService.page(query, pageNum, pageSize);
+        return ResponseVO.ok(page);
+    }
 
     @GetMapping("list")
     public ResponseVO<List<User>> list() {
@@ -74,6 +91,17 @@ public class UserController {
     @PutMapping("update")
     public ResponseVO update(@RequestBody User user){
         userService.updateById(user);
+        return ResponseVO.ok();
+    }
+
+    /**
+     * 按 id 删除用户（支持对多个用户操作）
+     * @param ids
+     * @return
+     */
+    @DeleteMapping("delBatch")
+    public ResponseVO delBatch(@RequestBody List<Integer> ids){
+        userService.removeById(ids);
         return ResponseVO.ok();
     }
 

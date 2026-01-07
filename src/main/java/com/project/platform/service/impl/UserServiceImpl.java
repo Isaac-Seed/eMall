@@ -8,11 +8,13 @@ import com.project.platform.entity.User;
 import com.project.platform.exception.CustomException;
 import com.project.platform.mapper.UserMapper;
 import com.project.platform.service.UserService;
+import com.project.platform.vo.PageVO;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -20,6 +22,23 @@ public class UserServiceImpl implements UserService {
     @Resource
     private UserMapper userMapper;
 
+    /**
+     * 分页模糊查询
+     * @param query
+     * @param pageNum
+     * @param pageSize
+     * @return
+     */
+    @Override
+    public PageVO<User> page(Map<String, Object> query, Integer pageNum, Integer pageSize) {
+        PageVO<User> page = new PageVO<User>();
+        //  获取列表数据
+        List<User> list = userMapper.queryPage((pageNum - 1) * pageSize, pageSize, query);
+        page.setList(list);
+        //  获取分页总数
+        page.setTotal(userMapper.queryCount(query));
+        return page;
+    }
 
     @Override
     public List<User> list() {
@@ -66,7 +85,7 @@ public class UserServiceImpl implements UserService {
         //  判断用户是否重名
         checkName(user);
         //  执行插入
-        user.setCreateTime(LocalDateTime.now());
+        //  user.setCreateTime(LocalDateTime.now());
         userMapper.insert(user);
     }
 
@@ -77,10 +96,22 @@ public class UserServiceImpl implements UserService {
      */
     @Override
     public void updateById(User user) {
-        User legacy = userMapper.selectByUsername(user.getUsername());
-        //  若与自己重名，则继续执行逻辑
+        //  判断用户是否存在
+        if(userMapper.selectById(user.getId()) == null)
+            throw new CustomException("User to update doesn't exist!");
+        //  判断新用户名是否重名
         check(user);
         userMapper.updateById(user);
+    }
+
+    /**
+     * 按 id 删除用户（支持对多个用户操作）
+     * @param ids
+     * @return
+     */
+    @Override
+    public void removeById(List<Integer> ids) {
+        userMapper.removeById(ids);
     }
 
     @Override
