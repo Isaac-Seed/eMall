@@ -34,4 +34,17 @@ public interface UserService extends CommonService {
      */
     User selectByTel(String tel);
 
+    /**
+     * 新增用户
+     * @param user
+     */
+    void insert(User user);
+
+    /**
+     * 按 id 更新用户信息
+     * @param user
+     * @return
+     */
+    void updateById(User user);
+
 }

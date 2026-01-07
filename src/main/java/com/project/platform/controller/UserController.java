@@ -4,10 +4,9 @@ import com.project.platform.entity.User;
 import com.project.platform.service.UserService;
 import com.project.platform.vo.ResponseVO;
 import jakarta.annotation.Resource;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.HandlerMapping;
 
 import java.util.List;
 
@@ -17,6 +16,8 @@ public class UserController {
 
     @Resource
     private UserService userService;
+    @Autowired
+    private HandlerMapping resourceHandlerMapping;
 
 
     @GetMapping("list")
@@ -29,8 +30,8 @@ public class UserController {
      * @param username
      * @return
      */
-    @GetMapping("selectByUserName/{username}")
-    public ResponseVO<User> selectByUserName(@PathVariable("username") String username){
+    @GetMapping("selectByUsername/{username}")
+    public ResponseVO<User> selectByUsername(@PathVariable("username") String username){
         return ResponseVO.ok(userService.selectByUsername(username));
     }
 
@@ -54,5 +55,26 @@ public class UserController {
         return ResponseVO.ok(userService.selectByTel(tel));
     }
 
+    /**
+     * 新增用户
+     * @param user
+     * @return
+     */
+    @PostMapping("add")
+    public ResponseVO add(@RequestBody User user){
+        userService.insert(user);
+        return ResponseVO.ok();
+    }
+
+    /**
+     * 按 id 更新用户信息
+     * @param user
+     * @return
+     */
+    @PutMapping("update")
+    public ResponseVO update(@RequestBody User user){
+        userService.updateById(user);
+        return ResponseVO.ok();
+    }
 
 }

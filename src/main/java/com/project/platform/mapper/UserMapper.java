@@ -23,7 +23,8 @@ public interface UserMapper {
      * @param username
      * @return
      */
-    @Select("select * from user where username like concat('%',#{username},'%')")
+    @Select("select * from user where username = #{username}")
+    //  @Select("select * from user where username like concat('%',#{username},'%')")
     User selectByUsername(String username);
 
     /**
@@ -41,5 +42,19 @@ public interface UserMapper {
      */
     @Select("select * from user where tel = #{tel}")
     User selectByTel(String tel);
+
+    /**
+     * 新增用户
+     * @param user
+     * @return
+     */
+    int insert(User user);
+
+    /**
+     * 按 id 更新用户信息
+     * @param user
+     * @return
+     */
+    int updateById(User user);
 
 }
