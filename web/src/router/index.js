@@ -36,6 +36,12 @@ function getRoutes() {
                     name: 'Admin',
                     component: () =>
                         import ('../views/admin/AdminManage.vue')
+                },
+                {
+                    path: 'user',
+                    name: 'User',
+                    component: () =>
+                        import('../views/admin/UserManage.vue')
                 }
             ]
         },
