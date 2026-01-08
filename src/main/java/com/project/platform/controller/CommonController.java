@@ -8,11 +8,13 @@ import com.project.platform.dto.UpdatePasswordDTO;
 import com.project.platform.exception.CustomException;
 import com.project.platform.service.AdminService;
 import com.project.platform.service.CommonService;
+import com.project.platform.service.UserService;
 import com.project.platform.utils.CurrentUserThreadLocal;
 import com.project.platform.utils.JwtUtils;
 import com.project.platform.vo.ResponseVO;
 import jakarta.annotation.Resource;
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -24,6 +26,9 @@ public class CommonController {
 
     @Resource
     private AdminService adminService;
+
+    @Resource
+    private UserService userService;
 
     /**
      * 登录
@@ -133,6 +138,8 @@ public class CommonController {
         switch (type) {
             case "ADMIN":
                 return adminService;
+            case "USER":
+                return userService;
             default:
                 throw new CustomException("用户类型错误");
         }

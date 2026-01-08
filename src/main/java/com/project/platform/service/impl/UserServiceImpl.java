@@ -8,8 +8,11 @@ import com.project.platform.entity.User;
 import com.project.platform.exception.CustomException;
 import com.project.platform.mapper.UserMapper;
 import com.project.platform.service.UserService;
+import com.project.platform.utils.CurrentUserThreadLocal;
 import com.project.platform.vo.PageVO;
 import jakarta.annotation.Resource;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -22,6 +25,9 @@ public class UserServiceImpl implements UserService {
     @Resource
     private UserMapper userMapper;
 
+    @Value("${resetPassword}")
+    private String resetPassword;
+
     /**
      * 分页模糊查询
      * @param query
@@ -33,8 +39,11 @@ public class UserServiceImpl implements UserService {
     public PageVO<User> page(Map<String, Object> query, Integer pageNum, Integer pageSize) {
         PageVO<User> page = new PageVO<User>();
         //  获取列表数据
-        List<User> list = userMapper.queryPage((pageNum - 1) * pageSize, pageSize, query);
-        page.setList(list);
+        page.setList(userMapper.queryPage(
+                (pageNum - 1) * pageSize,
+                pageSize,
+                query)
+        );
         //  获取分页总数
         page.setTotal(userMapper.queryCount(query));
         return page;
@@ -94,6 +103,7 @@ public class UserServiceImpl implements UserService {
      * @param user
      * @return
      */
+    //  TODO: 最好直接改名成 update
     @Override
     public void updateById(User user) {
         //  判断用户是否存在
@@ -116,32 +126,80 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public CurrentUserDTO login(String username, String password) {
-        return null;
+        User user = userMapper.selectByUsername(username);
+        if(user == null || !user.getPassword().equals(password)) {
+            throw new CustomException("username or password mismatch");
+        }
+        if(user.getStatus().equals("禁用")) {
+            throw new CustomException("user banned");
+        }
+        CurrentUserDTO currentUserDTO = new CurrentUserDTO();
+        BeanUtils.copyProperties(user, currentUserDTO);
+        return currentUserDTO;
     }
 
     @Override
     public void register(JSONObject data) {
-
+        User user = new User();
+        user.setUsername(data.getString("username"));
+        user.setPassword(data.getString("password"));
+        user.setNickname(data.getString("nickname"));
+        user.setAvatarUrl(data.getString("avatarUrl"));
+        user.setCreateTime(LocalDateTime.now());
+        user.setStatus("启用");
+        insert(user);
     }
 
     @Override
     public void updateCurrentUserInfo(CurrentUserDTO currentUserDTO) {
-
+        User user = userMapper.selectById(currentUserDTO.getId());
+        user.setId(currentUserDTO.getId());
+        user.setNickname(currentUserDTO.getNickname());
+        user.setAvatarUrl(currentUserDTO.getAvatarUrl());
+        user.setTel(currentUserDTO.getTel());
+        user.setEmail(currentUserDTO.getEmail());
+        updateById(user);
     }
 
+    /**
+     * 更新密码（用户操作）
+     * @param updatePassword
+     */
     @Override
     public void updateCurrentUserPassword(UpdatePasswordDTO updatePassword) {
-
+        User user = userMapper.selectById(CurrentUserThreadLocal.getCurrentUser().getId());
+        if(!user.getPassword().equals(updatePassword.getOldPassword())){
+            throw new CustomException("old password incorrect!");
+        }
+        user.setPassword(updatePassword.getNewPassword());
+        updateById(user);
     }
 
+    /**
+     * 重置密码（管理员操作）
+     * @param id
+     */
     @Override
     public void resetPassword(Integer id) {
-
+        User user = userMapper.selectById(id);
+        user.setPassword(resetPassword);
+        userMapper.updateById(user);
     }
 
+    /**
+     * 找回密码
+     * @param retrievePasswordDTO
+     */
     @Override
     public void retrievePassword(RetrievePasswordDTO retrievePasswordDTO) {
-
+        //  手机号找回
+        User user = userMapper.selectByTel(retrievePasswordDTO.getTel());
+        if(user == null){
+            throw new CustomException("tel number doesn't exist!");
+        }
+        //  "code" 为验证码，后续可以添加对应逻辑
+        user.setPassword(retrievePasswordDTO.getPassword());
+        userMapper.updateById(user);
     }
 
     /**
