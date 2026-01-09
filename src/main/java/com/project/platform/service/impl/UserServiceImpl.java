@@ -94,7 +94,10 @@ public class UserServiceImpl implements UserService {
         //  判断用户是否重名
         checkName(user);
         //  执行插入
-        //  user.setCreateTime(LocalDateTime.now());
+        user.setCreateTime(LocalDateTime.now());
+        //  没有密码则使用默认值
+        if(user.getPassword() == null)
+            user.setPassword(resetPassword);
         userMapper.insert(user);
     }
 
@@ -110,7 +113,7 @@ public class UserServiceImpl implements UserService {
         if(userMapper.selectById(user.getId()) == null)
             throw new CustomException("User to update doesn't exist!");
         //  判断新用户名是否重名
-        check(user);
+        checkName(user);
         userMapper.updateById(user);
     }
 
