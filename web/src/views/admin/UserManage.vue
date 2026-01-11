@@ -13,7 +13,7 @@
           </el-form-item>
           <el-form-item label="状态" prop="status">
             <el-select v-model="searchForm.status" placeholder="请选择" clearable filterable style="width: 150px">
-              <el-option :label="item" :key="item" :value="item" v-for="item in statusList"></el-option>
+              <el-option :label="item" :key="item" :value="item" v-for="item in statusList"/>
             </el-select>
           </el-form-item>
           <el-form-item>
@@ -22,12 +22,27 @@
           </el-form-item>
         </el-form>
         <el-space>
-          <el-button type="primary" :icon="Plus" @click="add">新增</el-button>
-          <el-button type="danger" :icon="Delete" @click="batchDelete(null)">批量删除</el-button>
+          <el-button type="primary"
+                     :icon="Plus"
+                     @click="add"
+          >
+            新增
+          </el-button>
+          <el-button type="danger"
+                     :disabled="selectionRows.length"
+                     :icon="Delete"
+                     @click="batchDelete(null)"
+          >
+            批量删除
+          </el-button>
         </el-space>
       </el-card>
       <el-card>
-        <el-table :data="listData" style="width: 100%">
+        <el-table :data="listData"
+                  style="width: 100%"
+                  @selection-change="selectionChange"
+                  ref="tableComponents"
+        >
           <el-table-column type="selection" width="55">
             <el-table-column property="id" label="id"/>
             <el-table-column property="username" label="用户名" width="120"/>
@@ -108,7 +123,7 @@
                       :rules="[{required:true,message:'不能为空',trigger:['blur','change']}]"
         >
           <el-radio-group v-model="formData.status">
-            <el-radio v-for="item in statusList" :key="item" label="item">{{item}}</el-radio>
+            <el-radio v-for="item in statusList" :key="item" :value="item">{{item}}</el-radio>
           </el-radio-group>
         </el-form-item>
       </el-form>
@@ -126,7 +141,7 @@ import {ref, toRaw} from "vue";
 import {Check, Close, Delete, Edit, Plus, Refresh, Search} from "@element-plus/icons-vue";
 import request from "@/utils/http.js";
 import MyUpload from "@/components/MyUpload.vue";
-import {ElMessage} from "element-plus";
+import {ElMessage, ElMessageBox} from "element-plus";
 
 //  搜索参数
 const searchForm = ref({
@@ -156,6 +171,11 @@ const pageInfo = ref({
 
 //  新增编辑
 const formData = ref({})
+
+//  获取选择数据
+const selectionRows = ref([])
+
+const tableComponents = ref()
 
 //  弹窗控制开关
 const dialogOpen = ref(false)
@@ -214,24 +234,69 @@ function sizeChange(num){
 }
 
 /**
- * 打开 新增用户 弹窗
+ * 新增用户
  */
 function add(){
   formData.value = {};  //  清空上一次输入的数据
   dialogOpen.value = true;
 }
 
+/**
+ * 编辑用户
+ * @param row
+ */
 function edit(row){
   formData.value = Object.assign({},row);
   dialogOpen.value = true;
 }
 
-function batchDelete(){
+/**
+ * 批量删除
+ * @param rows
+ */
+function batchDelete(rows){
+  //  若未传入 rows，使用已被选中的数据
+  if(!rows){
+    rows = selectionRows.value;
+  }
+  //  数组中获取 id 列表
+  const ids = rows.map(item => item.id);
 
+  ElMessageBox.confirm(
+      //  es6 模板字符串，支持变量渲染，使用 `` 而非 '' 进行域声明
+      `操作将永久删除 id 为 ${ids} 的数据，是否继续？`,
+      '注意',
+      {
+        confirmButtonText:'确定',
+        cancelButtonText:'取消',
+        type:'warning',
+        center:true,
+      }
+  )
+      .then(() => {
+        //  向后端发送请求
+        request.delete("/user/delBatch",{data:ids}).then(() => {
+          ElMessage({
+            type:'success',
+            message:'删除成功',
+          })
+          //  刷新数据视图（放在异步函数结束的回调内）
+          getPageList();
+        })
+      })
+      .catch(() => {
+        ElMessage({
+          type:'info',
+          message:'取消删除',
+        })
+      })
 }
 
-function deleteOne(){
-
+/**
+ * 单个删除
+ */
+function deleteOne(row){
+  batchDelete([row]);
 }
 
 /**
@@ -267,6 +332,13 @@ function submit(){
  */
 function closeDialog(){
   dialogOpen.value = false;
+}
+
+/**
+ * 选中
+ */
+function selectionChange(rows){
+  selectionRows.value = rows;
 }
 
 </script>

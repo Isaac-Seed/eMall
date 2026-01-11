@@ -2,11 +2,9 @@ import axios from "axios";
 import router from "../router";
 import {ElMessage} from "element-plus";
 
-// 设置 Axios 的默认基础 URL
-axios.defaults.baseURL = import.meta.env.VITE_APP_API_URL;
-
 // 创建 Axios 实例
 const http = axios.create({
+    baseURL: 'http://localhost:1000/',
     timeout: 5000, headers: {
         'Content-Type': 'application/json'
     }
