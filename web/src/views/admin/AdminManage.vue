@@ -55,7 +55,9 @@
           </el-table-column>
           <el-table-column fixed="right" label="高级操作" width="140">
             <template #default="scope">
-              <el-button type="success" :icon="RefreshLeft" @click="resetPassword( scope.row)">重置密码</el-button>
+              <el-button type="success" :icon="RefreshLeft" @click="resetPassword( scope.row)">
+                重置密码
+              </el-button>
             </template>
           </el-table-column>
           <el-table-column fixed="right" label="操作" width="200">
@@ -85,18 +87,23 @@
         width="800px"
     >
       <el-form ref="formRef" :model="formData" label-width="100px" inline>
-        <el-form-item label="头像" prop="avatarUrl" style="width: 100%"
-                      :rules="[{required:true,message:'不能为空',trigger:[ 'blur','change']}]">
-          <MyUpLoad type="imageCard" :limit="1" :files="formData.avatarUrl"
-                    @setFiles="formData.avatarUrl =$event"></MyUpLoad>
-        </el-form-item>
         <el-form-item label="用户名" prop="username"
                       :rules="[{required:true,message:'不能为空',trigger:[ 'blur','change']}]">
           <el-input v-model="formData.username" placeholder="用户名" :disabled="formData.id!=null"></el-input>
         </el-form-item>
-        <el-form-item label="名称" prop="nickname"
+        <el-form-item label="昵称" prop="nickname"
                       :rules="[{required:true,message:'不能为空',trigger:[ 'blur','change']}]">
           <el-input v-model="formData.nickname" placeholder="昵称"></el-input>
+        </el-form-item>
+        <el-form-item label="密码" prop="password"
+                      :rules="[{required:true,message:'不能为空',trigger:[ 'blur','change']}]"
+        >
+          <el-input v-model="formData.password" placeholder="默认密码: 123456"/>
+        </el-form-item>
+        <el-form-item label="头像" prop="avatarUrl" style="width: 100%"
+                      :rules="[{required:true,message:'不能为空',trigger:[ 'blur','change']}]">
+          <MyUpLoad type="imageCard" :limit="1" :files="formData.avatarUrl"
+                    @setFiles="formData.avatarUrl =$event"></MyUpLoad>
         </el-form-item>
         <el-form-item label="电话" prop="tel"
                       :rules="[{required:true,message:'不能为空',trigger:[ 'blur','change']}]">
@@ -109,8 +116,7 @@
         <el-form-item label="状态" prop="status"
                       :rules="[{required:true,message:'不能为空',trigger:[ 'blur','change']}]">
           <el-radio-group v-model="formData.status">
-            <el-radio label="启用"></el-radio>
-            <el-radio label="禁用"></el-radio>
+            <el-radio v-for="item in statusList" :key="item" :value="item">{{item}}</el-radio>
           </el-radio-group>
         </el-form-item>
       </el-form>
@@ -134,6 +140,9 @@ import MyEditor from "@/components/MyEditor.vue";
 
 const searchFormComponents = ref();
 const tableComponents = ref();
+
+//  管理员状态
+const statusList = ref(['启用','禁用']);
 
 const listData = ref([]);
 const pageInfo = ref({

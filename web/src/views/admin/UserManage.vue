@@ -29,7 +29,7 @@
             新增
           </el-button>
           <el-button type="danger"
-                     :disabled="selectionRows.length"
+                     :disabled="selectionRows.length<=0"
                      :icon="Delete"
                      @click="batchDelete(null)"
           >
@@ -39,37 +39,43 @@
       </el-card>
       <el-card>
         <el-table :data="listData"
-                  style="width: 100%"
+                  style="width:100%"
                   @selection-change="selectionChange"
                   ref="tableComponents"
+                  border
         >
-          <el-table-column type="selection" width="55">
-            <el-table-column property="id" label="id"/>
-            <el-table-column property="username" label="用户名" width="120"/>
-            <el-table-column property="nickname" label="昵称"/>
-            <el-table-column property="avatarUrl" label="头像">
-              <template #default="scope">
-                <el-image
-                    v-if="scope.row.avatarUrl"
-                    style="width: 100px;height: 100px"
-                    :src="scope.row.avatarUrl"
-                    :preview-src-list="[scope.row.avatarUrl]"
-                    :preview-teleported="true"
-                >
-
-                </el-image>
-              </template>
-            </el-table-column>
-            <el-table-column property="tel" label="电话"/>
-            <el-table-column property="email" label="邮箱"/>
-            <el-table-column property="status" label="状态"/>
-            <el-table-column property="createTime" label="创建时间" width="120"/>
-            <el-table-column label="操作" width="200" fixed="right">
-              <template #default="scope">
-                <el-button type="primary" :icon="Edit" @click="edit(scope.row)">编辑</el-button>
-                <el-button type="danger" :icon="Delete" @click="deleteOne(scope.row)">删除</el-button>
-              </template>
-            </el-table-column>
+          <el-table-column type="selection" width="55"/>
+          <el-table-column property="id" label="id"/>
+          <el-table-column property="username" label="用户名" width="120"/>
+          <el-table-column property="nickname" label="昵称"/>
+          <el-table-column property="avatarUrl" label="头像">
+            <template #default="scope">
+              <el-image
+                  v-if="scope.row.avatarUrl"
+                  style="width: 100px;height: 100px"
+                  :src="scope.row.avatarUrl"
+                  :preview-src-list="[scope.row.avatarUrl]"
+                  :preview-teleported="true"
+              >
+              </el-image>
+            </template>
+          </el-table-column>
+          <el-table-column property="tel" label="电话"/>
+          <el-table-column property="email" label="邮箱"/>
+          <el-table-column property="status" label="状态"/>
+          <el-table-column property="createTime" label="创建时间" width="120"/>
+          <el-table-column fixed="right" label="高级操作" width="140">
+            <template #default="scope">
+              <el-button type="success" :icon="RefreshLeft" @click="resetPassword(scope.row)">
+                重置密码
+              </el-button>
+            </template>
+          </el-table-column>
+          <el-table-column label="操作" width="200" fixed="right">
+            <template #default="scope">
+              <el-button type="primary" :icon="Edit" @click="edit(scope.row)">编辑</el-button>
+              <el-button type="danger" :icon="Delete" @click="deleteOne(scope.row)">删除</el-button>
+            </template>
           </el-table-column>
         </el-table>
         <div style="margin-top: 20px">
@@ -101,6 +107,11 @@
             :rules="[{required:true,message:'不能为空',trigger:['blur','change']}]"
         >
           <el-input v-model="formData.nickname"/>
+        </el-form-item>
+        <el-form-item label="密码" prop="password"
+                      :rules="[{required:true,message:'不能为空',trigger:[ 'blur','change']}]"
+        >
+          <el-input v-model="formData.password" placeholder="默认密码: 123456"/>
         </el-form-item>
         <el-form-item label="头像" prop="avatarUrl"
                       :rules="[{required:true,message:'不能为空',trigger:['blur','change']}]"
@@ -138,7 +149,7 @@
 <script setup>
 
 import {ref, toRaw} from "vue";
-import {Check, Close, Delete, Edit, Plus, Refresh, Search} from "@element-plus/icons-vue";
+import {Check, Close, Delete, Edit, Plus, Refresh, RefreshLeft, Search} from "@element-plus/icons-vue";
 import request from "@/utils/http.js";
 import MyUpload from "@/components/MyUpload.vue";
 import {ElMessage, ElMessageBox} from "element-plus";
@@ -172,7 +183,7 @@ const pageInfo = ref({
 //  新增编辑
 const formData = ref({})
 
-//  获取选择数据
+//  获取选中数据
 const selectionRows = ref([])
 
 const tableComponents = ref()
@@ -261,7 +272,7 @@ function batchDelete(rows){
   }
   //  数组中获取 id 列表
   const ids = rows.map(item => item.id);
-
+  //  确认弹窗
   ElMessageBox.confirm(
       //  es6 模板字符串，支持变量渲染，使用 `` 而非 '' 进行域声明
       `操作将永久删除 id 为 ${ids} 的数据，是否继续？`,
@@ -275,7 +286,7 @@ function batchDelete(rows){
   )
       .then(() => {
         //  向后端发送请求
-        request.delete("/user/delBatch",{data:ids}).then(() => {
+        request.delete("user/delBatch",{data:ids}).then(() => {
           ElMessage({
             type:'success',
             message:'删除成功',
@@ -289,6 +300,8 @@ function batchDelete(rows){
           type:'info',
           message:'取消删除',
         })
+        //  关闭弹窗时，取消选中
+        tableComponents.value.clearSelection();
       })
 }
 
@@ -339,6 +352,19 @@ function closeDialog(){
  */
 function selectionChange(rows){
   selectionRows.value = rows;
+}
+
+/**
+ * 重置密码
+ */
+function resetPassword(row){
+  request.post("common/resetPassword?type=USER&id=" + row.id.then(res => {
+    //  消息弹窗
+    ElMessage({
+      message:res.msg,
+      type:'success',
+    })
+  }))
 }
 
 </script>

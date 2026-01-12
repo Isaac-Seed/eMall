@@ -1,5 +1,6 @@
 import {createRouter, createWebHistory} from 'vue-router'
 import AdminLayout from "@/views/layout/AdminLayout.vue";
+import FrontLayout from "@/views/layout/FrontLayout.vue";
 
 const router = createRouter({
     history: createWebHistory(),
@@ -8,6 +9,32 @@ const router = createRouter({
 
 function getRoutes() {
     let defaultRoutes = [
+        {
+          path: '/',
+          name: 'front',
+          component: FrontLayout,
+          redirect: '/index',
+          children: [
+              {
+                  path: 'index',
+                  name: 'Index.vue',
+                  component: () =>
+                      import('../views/front/Index.vue')
+              },
+              {
+                  path: 'editCurrentUser',
+                  name: 'admin-editCurrentUser',
+                  component: () =>
+                      import ('../views/EditCurrentUser.vue')
+              },
+              {
+                  path: 'editPassword',
+                  name: 'admin-editPassword',
+                  component: () =>
+                      import ('../views/EditPassword.vue')
+              }
+          ]
+        },
         {
             path: '/admin',
             name: 'admin',
