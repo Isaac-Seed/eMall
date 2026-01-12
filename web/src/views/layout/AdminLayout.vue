@@ -10,18 +10,21 @@
           :default-active="useRoute().path"
           @select="handleMenuSelect"
           router>
+
         <el-menu-item index="/admin">
           <el-icon>
             <HomeOutlined/>
           </el-icon>
           <span>首页</span>
         </el-menu-item>
+
         <el-menu-item index="/admin/admin">
           <el-icon>
             <User/>
           </el-icon>
           <span>管理员管理</span>
         </el-menu-item>
+
         <!-- 由 index.js 的 getRoutes() 定义寻址路径 -->
         <el-menu-item index="/admin/user" v-if="currentUser.type === 'ADMIN'">
           <el-icon>
@@ -31,6 +34,7 @@
           </el-icon>
           <span>普通用户</span>
         </el-menu-item>
+
       </el-menu>
     </el-aside>
     <el-container>
