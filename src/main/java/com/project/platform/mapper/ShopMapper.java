@@ -43,6 +43,14 @@ public interface ShopMapper {
     Shop selectByUsername(String username);
 
     /**
+     * 根据 店铺名 查询
+     * @param username
+     * @return
+     */
+    @Select("select * from shop where name = #{name}")
+    Shop selectByName(String username);
+
+    /**
      * 根据 唯一 ID 查询
      * @param id
      * @return

@@ -53,6 +53,9 @@ public class ShopServiceImpl implements ShopService {
     }
 
     @Override
+    public Shop selectByName(String name) { return shopMapper.selectByName(name); }
+
+    @Override
     public CurrentUserDTO login(String username, String password) {
         Shop shop = shopMapper.selectByUsername(username);
         if(shop == null || !shop.getPassword().equals(password)) {

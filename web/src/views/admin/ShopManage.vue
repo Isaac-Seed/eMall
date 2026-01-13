@@ -5,11 +5,11 @@
         <!-- 变量名前的 ":" 意为动态绑定，语法糖，省略了之前的 v-bind（ @ 同理，省略 v-on ） -->
         <!-- 通俗来讲，":" 后的变量被当成「当前组件作用域中的 JavaScript 表达式」来求值，否则默认为 string -->
         <el-form ref="searchFormComponents" :model="searchForm" inline>
-          <el-form-item label="用户名" prop="username">
-            <el-input v-model="searchForm.username" clearable></el-input>
+          <el-form-item label="店铺名" prop="name">
+            <el-input v-model="searchForm.name" clearable/>
           </el-form-item>
           <el-form-item label="电话" prop="tel">
-            <el-input v-model="searchForm.tel" clearable></el-input>
+            <el-input v-model="searchForm.tel" clearable/>
           </el-form-item>
           <el-form-item label="状态" prop="status">
             <el-select v-model="searchForm.status" placeholder="请选择" clearable filterable style="width: 150px">
@@ -44,17 +44,16 @@
                   ref="tableComponents"
                   border
         >
-          <el-table-column type="selection" width="55"/>
-          <el-table-column property="id" label="id"/>
-          <el-table-column property="username" label="用户名" width="120"/>
-          <el-table-column property="nickname" label="昵称"/>
-          <el-table-column property="avatarUrl" label="头像">
+          <el-table-column type="selection" width="45"/>
+          <el-table-column property="id" label="id" width="100"/>
+          <el-table-column property="name" label="店铺名"/>
+          <el-table-column property="aptitudeImgs" label="资质">
             <template #default="scope">
               <el-image
-                  v-if="scope.row.avatarUrl"
+                  v-if="scope.row.aptitudeImgs"
                   style="width: 100px;height: 100px"
-                  :src="scope.row.avatarUrl"
-                  :preview-src-list="[scope.row.avatarUrl]"
+                  :src="scope.row.aptitudeImgs"
+                  :preview-src-list="[scope.row.aptitudeImgs]"
                   :preview-teleported="true"
               >
               </el-image>
@@ -62,6 +61,7 @@
           </el-table-column>
           <el-table-column property="tel" label="电话"/>
           <el-table-column property="email" label="邮箱"/>
+          <el-table-column property="fansCount" label="粉丝数"/>
           <el-table-column property="status" label="状态"/>
           <el-table-column property="createTime" label="创建时间" width="120"/>
           <el-table-column fixed="right" label="高级操作" width="140">
@@ -98,21 +98,25 @@
         width="500"
     >
       <el-form ref="formRef" :model="formData" label-width="100">
+
         <el-form-item label="用户名" prop="username"
                       :rules="[{required:true,message:'不能为空',trigger:['blur','change']}]"
         >
           <el-input v-model="formData.username"/>
         </el-form-item>
+
         <el-form-item label="昵称" prop="nickname"
                       :rules="[{required:true,message:'不能为空',trigger:['blur','change']}]"
         >
           <el-input v-model="formData.nickname"/>
         </el-form-item>
+
         <el-form-item label="密码" prop="password"
                       :rules="[{required:true,message:'不能为空',trigger:[ 'blur','change']}]"
         >
           <el-input v-model="formData.password" placeholder="默认密码: 123456"/>
         </el-form-item>
+
         <el-form-item label="头像" prop="avatarUrl"
                       :rules="[{required:true,message:'不能为空',trigger:['blur','change']}]"
         >
@@ -120,16 +124,39 @@
                     @setFiles="formData.avatarUrl = $event"
                     v-if="dialogOpen"/>
         </el-form-item>
+
         <el-form-item label="电话" prop="tel"
                       :rules="[{required:true,message:'不能为空',trigger:['blur','change']}]"
         >
           <el-input v-model="formData.tel"/>
         </el-form-item>
+
         <el-form-item label="邮箱" prop="email"
                       :rules="[{required:true,message:'不能为空',trigger:['blur','change']}]"
         >
           <el-input v-model="formData.email"/>
         </el-form-item>
+
+        <el-form-item label="店铺名称" prop="name"
+                      :rules="[{required:true,message:'不能为空',trigger:['blur','change']}]"
+        >
+          <el-input v-model="formData.name"/>
+        </el-form-item>
+
+        <el-form-item label="资质" prop="aptitudeImgs"
+                      :rules="[{required:true,message:'不能为空',trigger:['blur','change']}]"
+        >
+          <MyUpload type="imageCard" :limit="1" :files="formData.aptitudeImgs"
+                    @setFiles="formData.aptitudeImgs = $event"
+                    v-if="dialogOpen"/>
+        </el-form-item>
+
+        <el-form-item label="粉丝数量" prop="fansCount"
+                      :rules="[{required:true,message:'不能为空',trigger:['blur','change']}]"
+        >
+          <el-input v-model="formData.fansCount"/>
+        </el-form-item>
+
         <el-form-item label="状态" prop="status"
                       :rules="[{required:true,message:'不能为空',trigger:['blur','change']}]"
         >
@@ -137,6 +164,7 @@
             <el-radio v-for="item in statusList" :key="item" :value="item">{{item}}</el-radio>
           </el-radio-group>
         </el-form-item>
+
       </el-form>
       <template #footer>
         <el-button type="primary" :icon="Check" @click="submit">提交</el-button>
@@ -156,7 +184,7 @@ import {ElMessage, ElMessageBox} from "element-plus";
 
 //  搜索参数
 const searchForm = ref({
-  username:undefined,
+  name:undefined,
   tel:undefined,
   status:undefined
 });

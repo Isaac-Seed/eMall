@@ -49,6 +49,16 @@ public class ShopController {
     }
 
     /**
+     * 根据 用户名 查询
+     * @param name
+     * @return
+     */
+    @GetMapping("selectByName/{name}")
+    public ResponseVO<Shop> selectByName(@PathVariable("name") String name){
+        return ResponseVO.ok(shopService.selectByName(name));
+    }
+
+    /**
      * 根据 唯一 ID 查询
      * @param id
      * @return

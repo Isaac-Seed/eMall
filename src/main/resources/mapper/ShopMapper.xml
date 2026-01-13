@@ -19,8 +19,8 @@
     <!--查询条件-->
     <sql id="queryConditions">
         <where>
-            <if test="query.username != null and query.username.trim() != ''">
-                and shop.username like concat('%',#{query.username},'%')
+            <if test="query.name != null and query.name.trim() != ''">
+                and shop.name like concat('%',#{query.name},'%')
             </if>
             <if test="query.tel != null and query.tel.trim() != ''">
                 and shop.tel like concat('%',#{query.tel},'%')
@@ -55,7 +55,7 @@
             <if test="tel != null">#{tel},</if>
             <if test="email != null">#{email},</if>
             <if test="status != null">#{status},</if>
-            <if test="name != null">#{`name`},</if>
+            <if test="name != null">#{name},</if>
             <if test="fansCount != null">#{fansCount},</if>
             <if test="aptitudeImgs != null">#{aptitudeImgs},</if>
         </trim>
@@ -87,7 +87,7 @@
                 status = #{status},
             </if>
             <if test="name != null">
-                `name` = #{`name`},
+                `name` = #{name},
             </if>
             <if test="fansCount != null">
                 fans_count = #{fansCount},

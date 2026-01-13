@@ -34,6 +34,13 @@ public interface ShopService extends CommonService {
     Shop selectByUsername(String username);
 
     /**
+     * 根据 店铺名 查询
+     * @param username
+     * @return
+     */
+    Shop selectByName(String username);
+
+    /**
      * 根据 唯一 ID 查询
      * @param id
      * @return
