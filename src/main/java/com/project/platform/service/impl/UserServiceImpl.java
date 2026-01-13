@@ -124,17 +124,17 @@ public class UserServiceImpl implements UserService {
      */
     @Override
     public void removeById(List<Integer> ids) {
-        userMapper.removeById(ids);
+        userMapper.removeByIds(ids);
     }
 
     @Override
     public CurrentUserDTO login(String username, String password) {
         User user = userMapper.selectByUsername(username);
         if(user == null || !user.getPassword().equals(password)) {
-            throw new CustomException("username or password mismatch");
+            throw new CustomException("用户名或密码错误");
         }
         if(user.getStatus().equals("禁用")) {
-            throw new CustomException("user banned");
+            throw new CustomException("用户已禁用，新注册的用户请等待管理员审核");
         }
         CurrentUserDTO currentUserDTO = new CurrentUserDTO();
         BeanUtils.copyProperties(user, currentUserDTO);
@@ -206,7 +206,7 @@ public class UserServiceImpl implements UserService {
     }
 
     /**
-     * 判断用户是否已经存在
+     * 判断是否已经存在
      * @param user
      */
     private void check(User user){
@@ -217,7 +217,7 @@ public class UserServiceImpl implements UserService {
     }
 
     /**
-     * 判断用户是否重名
+     * 判断是否重名
      * @param user
      */
     private void checkName(User user){

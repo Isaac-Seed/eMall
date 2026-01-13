@@ -18,21 +18,26 @@
           <span>首页</span>
         </el-menu-item>
 
-        <el-menu-item index="/admin/admin">
+        <!-- 由 index.js 的 getRoutes() 定义寻址路径 -->
+        <el-menu-item index="/admin/admin" v-if="currentUser.type === 'ADMIN'">
           <el-icon>
             <User/>
           </el-icon>
           <span>管理员视图</span>
         </el-menu-item>
 
-        <!-- 由 index.js 的 getRoutes() 定义寻址路径 -->
         <el-menu-item index="/admin/user" v-if="currentUser.type === 'ADMIN'">
           <el-icon>
-            <User>
-
-            </User>
+            <User/>
           </el-icon>
           <span>用户视图</span>
+        </el-menu-item>
+
+        <el-menu-item index="/admin/shop" v-if="currentUser.type === 'ADMIN'">
+          <el-icon>
+            <User/>
+          </el-icon>
+          <span>店铺视图</span>
         </el-menu-item>
 
       </el-menu>

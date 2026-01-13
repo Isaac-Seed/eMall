@@ -4,6 +4,7 @@ import lombok.Data;
 
 @Data
 public class CurrentUserDTO {
+
     private Integer id;
     private String type;
     private String username;

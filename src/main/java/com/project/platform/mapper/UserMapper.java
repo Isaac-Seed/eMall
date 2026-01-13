@@ -83,6 +83,6 @@ public interface UserMapper {
      * @param ids
      * @return
      */
-    boolean removeById(List<Integer> ids);
+    boolean removeByIds(List<Integer> ids);
 
 }

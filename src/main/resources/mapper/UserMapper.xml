@@ -105,7 +105,7 @@ suffixOverrides="," 自动清除末尾的 ,
     </update>
 
     <!--删除-->
-    <delete id="removeById">
+    <delete id="removeByIds">
         delete from `user`
         where id in
         <foreach item="id" collection="list" open="(" close=")" separator=",">

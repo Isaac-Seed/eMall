@@ -66,4 +66,5 @@ public interface UserService extends CommonService {
      * @return
      */
     void removeById(List<Integer> ids);
+
 }

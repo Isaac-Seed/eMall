@@ -5,9 +5,11 @@ import com.project.platform.dto.CurrentUserDTO;
 import com.project.platform.dto.LoginDTO;
 import com.project.platform.dto.RetrievePasswordDTO;
 import com.project.platform.dto.UpdatePasswordDTO;
+import com.project.platform.entity.Shop;
 import com.project.platform.exception.CustomException;
 import com.project.platform.service.AdminService;
 import com.project.platform.service.CommonService;
+import com.project.platform.service.ShopService;
 import com.project.platform.service.UserService;
 import com.project.platform.utils.CurrentUserThreadLocal;
 import com.project.platform.utils.JwtUtils;
@@ -29,6 +31,9 @@ public class CommonController {
 
     @Resource
     private UserService userService;
+
+    @Resource
+    private ShopService shopService;
 
     /**
      * 登录
@@ -140,6 +145,8 @@ public class CommonController {
                 return adminService;
             case "USER":
                 return userService;
+            case "SHOP":
+                return shopService;
             default:
                 throw new CustomException("用户类型错误");
         }
