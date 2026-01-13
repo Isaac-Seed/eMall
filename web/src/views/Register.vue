@@ -3,10 +3,9 @@
     <el-card class="box-card">
       <el-space direction="vertical" style="width: 100%" size="large">
         <el-space>
-          <img src="../assets/logo.png" width="100%" style="width: 55px">
           <el-space direction="vertical" style="width: 100%" size="small">
-            <h2 style="font-style: oblique">管理系统</h2>
-            <span style="font-style: oblique;font-size: 15px">javadh.com</span>
+            <h2 style="font-style: normal">注册</h2>
+            <span style="font-style: normal;font-size: 15px">eMall - register</span>
           </el-space>
         </el-space>
         <el-form :model="formData" label-width="80px" :rules="rules" ref="formRef" style="width: 100%" >
@@ -20,8 +19,8 @@
           <el-form-item label="用户类型" prop="type"
                         :rules="[{required:true,message:'请选择类型',trigger:[ 'blur','change']}]">
             <el-select v-model="formData.type" placeholder="请选择用户类型" style="width: 180px">
-              <el-option label="管理员" value="ADMIN"></el-option>
-              <el-option label="用户" value="USER"></el-option>
+              <el-option label="用户" value="USER"/>
+              <el-option label="店铺" value="SHOP"/>
             </el-select>
           </el-form-item>
 
@@ -46,6 +45,25 @@
             >
             </el-input>
           </el-form-item>
+
+          <el-form-item label="店铺名称" prop="name"
+                        style="width: 100%"
+                        v-if="formData.type === 'SHOP'"
+                        :rules="[{required:true,message:'请输入店名',trigger:['blur','change']}]">
+            <el-input style="width: 180px"
+                      placeholder="店铺名称"
+                      v-model.trim="formData.name"
+                      clearable
+            />
+          </el-form-item>
+          <el-form-item label="店铺资质" prop="aptitudeImgs"
+                        style="width: 100%;"
+                        v-if="formData.type === 'SHOP'"
+                        :rules="[{required:true,message:'请上传店铺资质',trigger:['blur','change']}]">
+            <MyUpLoad type="imageCard" :limit="5" :files="formData.aptitudeImgs"
+                      @setFiles="formData.aptitudeImgs =$event"/>
+          </el-form-item>
+
           <el-form-item label="昵称" prop="nickname"
                         :rules="[{required:true,message:'请输入昵称',trigger:[ 'blur','change']}]">
             <el-input
@@ -70,7 +88,9 @@
     </el-card>
   </div>
 </template>
+
 <script setup>
+
 import {ref} from 'vue';
 import {ElMessage} from 'element-plus';
 import http from "@/utils/http.js";
@@ -78,6 +98,7 @@ import MyUpLoad from "@/components/MyUpload.vue";
 import router from "@/router/index.js";
 
 const formRef = ref(null);
+
 const formData = ref({
   type: 'USER',
   username: '',
@@ -116,6 +137,7 @@ const submitForm = () => {
 </script>
 
 <style scoped>
+
 .main-context {
   height: 100vh; /* 使 .app 高度为视口高度 */
   background: url("../assets/login.png") no-repeat center center fixed;
@@ -131,4 +153,5 @@ const submitForm = () => {
   margin: 0 auto;
   text-align: center;
 }
+
 </style>

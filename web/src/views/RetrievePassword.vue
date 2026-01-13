@@ -3,17 +3,17 @@
     <el-card class="box-card">
       <el-space direction="vertical" style="width: 100%" size="large">
         <el-space>
-          <img src="../assets/logo.png" width="100%" style="width: 55px">
           <el-space direction="vertical" style="width: 100%" size="small">
-            <h2 style="font-style: oblique">管理系统</h2>
-            <span style="font-style: oblique;font-size: 15px">javadh.com</span>
+            <h2 style="font-style: normal">密码取回</h2>
+            <span style="font-style: normal;font-size: 15px">eMall - retrieve</span>
           </el-space>
         </el-space>
         <el-form :model="formData" label-width="80px" :rules="rules" ref="formRef" style="width: 100%">
           <el-form-item label="类型" prop="type">
             <el-select v-model="formData.type" placeholder="请选择用户类型">
-              <el-option label="管理员" value="ADMIN"></el-option>
-              <el-option label="用户" value="USER"></el-option>
+              <el-option label="管理员" value="ADMIN"/>
+              <el-option label="用户" value="USER"/>
+              <el-option label="店铺" value="SHOP"/>
             </el-select>
           </el-form-item>
           <el-form-item label="手机号" prop="tel"

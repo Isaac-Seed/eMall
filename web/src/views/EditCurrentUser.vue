@@ -1,4 +1,4 @@
-<template>
+ <template>
   <div style="width:600px;margin: 0 auto">
     <el-card>
       <template #header>
@@ -41,6 +41,24 @@
                     placeholder="电话"
           ></el-input>
         </el-form-item>
+
+        <el-form-item label="店铺名称" prop="name"
+                      style="100%"
+                      v-if="formData.type === 'SHOP'"
+                      :rules="[{required:true,message:'请输入店铺名称',trigger:[ 'blur','change' ]}]">
+          <el-input style="width: 100px"
+                    placeholder="店铺名称"
+                    v-model.trim="formData.name"
+                    clearable/>
+        </el-form-item>
+        <el-form-item label="店铺资质" prop="aptitudeImgs"
+                      style="width: 100%;"
+                      v-if="formData.type === 'SHOP'"
+                      :rules="[{required:true,message:'请上传店铺资质',trigger:['blur','change']}]">
+          <MyUpLoad type="imageCard" :limit="5" :files="formData.aptitudeImgs"
+                    @setFiles="formData.aptitudeImgs =$event"/>
+        </el-form-item>
+
         <el-form-item style="width:100%;">
           <el-button type="primary" style="width:100px;" @click="handleSubmit">修改</el-button>
         </el-form-item>

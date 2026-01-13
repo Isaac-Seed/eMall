@@ -9,8 +9,8 @@
             <el-space>
               <img src="@/assets/logo.png" style="width: 40px" alt="">
               <el-space direction="vertical" style="width: 100%" size="small">
-                <h4 style="font-style: oblique">管理系统</h4>
-                <span style="font-style: oblique;font-size: 12px">javadh.com</span>
+                <h4 style="font-style: normal">电子商城</h4>
+                <span style="font-style: normal;font-size: 12px">eMall</span>
               </el-space>
             </el-space>
           </div>
@@ -128,7 +128,7 @@ function logout() {
   setTimeout(() => {
     //  路由重定向
     router.push({path:'/login'});
-  }, 1000)
+  }, 200)
 }
 
 
