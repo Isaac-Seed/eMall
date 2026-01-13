@@ -101,7 +101,7 @@ public class UserController {
      */
     @DeleteMapping("delBatch")
     public ResponseVO delBatch(@RequestBody List<Integer> ids){
-        userService.removeById(ids);
+        userService.removeByIds(ids);
         return ResponseVO.ok();
     }
 

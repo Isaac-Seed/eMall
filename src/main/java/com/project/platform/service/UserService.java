@@ -65,6 +65,6 @@ public interface UserService extends CommonService {
      * @param ids
      * @return
      */
-    void removeById(List<Integer> ids);
+    void removeByIds(List<Integer> ids);
 
 }

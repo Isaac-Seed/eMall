@@ -35,10 +35,25 @@
 
         <el-menu-item index="/admin/shop" v-if="currentUser.type === 'ADMIN'">
           <el-icon>
-            <User/>
+            <Shop/>
           </el-icon>
           <span>店铺视图</span>
         </el-menu-item>
+
+        <el-sub-menu index="1">
+          <template #title>
+            <el-icon>
+              <Picture/>
+            </el-icon>
+            <span>商品管理</span>
+          </template>
+          <el-menu-item index="/admin/productType" v-if="currentUser.type === 'ADMIN'">
+            <el-icon>
+              <Folder/>
+            </el-icon>
+            <span>商品分类</span>
+          </el-menu-item>
+        </el-sub-menu>
 
       </el-menu>
     </el-aside>
@@ -95,7 +110,7 @@ import router from "@/router/index.js";
 import {ElMessage} from "element-plus";
 import {useRoute} from 'vue-router';
 import {HomeOutlined} from "@ant-design/icons-vue";
-import {User} from '@element-plus/icons-vue'
+import {Folder, Picture, Shop, User} from '@element-plus/icons-vue'
 import "@/styles/admin.css";
 
 const isUserLogin = ref(tools.isLogin())

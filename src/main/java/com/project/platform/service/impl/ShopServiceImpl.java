@@ -135,6 +135,12 @@ public class ShopServiceImpl implements ShopService {
 
     @Override
     public void insert(Shop shop) {
+        checkName(shop);
+        shop.setCreateTime(LocalDateTime.now());
+        if(shop.getPassword() == null)
+            shop.setPassword(resetPassword);
+        if(shop.getFansCount() == null)
+            shop.setFansCount(0);
         shopMapper.insert(shop);
     }
 

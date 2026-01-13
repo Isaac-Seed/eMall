@@ -123,7 +123,7 @@ public class UserServiceImpl implements UserService {
      * @return
      */
     @Override
-    public void removeById(List<Integer> ids) {
+    public void removeByIds(List<Integer> ids) {
         userMapper.removeByIds(ids);
     }
 

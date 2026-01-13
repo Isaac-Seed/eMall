@@ -64,21 +64,27 @@ function getRoutes() {
                 },
                 {
                     path: 'admin',
-                    name: 'Admin',
+                    name: 'admin-admin',
                     component: () =>
                         import ('../views/admin/AdminManage.vue')
                 },
                 {
                     path: 'user',
-                    name: 'User',
+                    name: 'admin-user',
                     component: () =>
                         import('../views/admin/UserManage.vue')
                 },
                 {
                     path: 'shop',
-                    name: 'Shop',
+                    name: 'admin-shop',
                     component: () =>
                         import('../views/admin/ShopManage.vue')
+                },
+                {
+                    path: 'productType',
+                    name: 'admin-productType',
+                    component: () =>
+                        import('../views/admin/ProductTypeManage.vue')
                 }
             ]
         },
