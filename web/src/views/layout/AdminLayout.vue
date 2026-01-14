@@ -111,9 +111,14 @@
             <span>订单评价</span>
           </el-menu-item>
 
-
         </el-sub-menu>
 
+        <el-menu-item index="/admin/shopCollect" v-if="currentUser.type==='ADMIN'">
+          <el-icon>
+            <Star/>
+          </el-icon>
+          <span>店铺收藏</span>
+        </el-menu-item>
 
       </el-menu>
     </el-aside>
