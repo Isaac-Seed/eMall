@@ -46,12 +46,7 @@
 
 <script setup>
 import request from "@/utils/http.js";
-import {Check, Close, Delete, Edit, Refresh, Plus, Search} from '@element-plus/icons-vue'
 import {ref, toRaw} from "vue";
-import {ElMessage, ElMessageBox} from "element-plus";
-import MyEditor from "@/components/MyEditor.vue";
-import MyUpLoad from "@/components/MyUpload.vue";
-import router from "@/router/index.js";
 import {useRoute} from "vue-router";
 import Shop from "@/components/Shop.vue";
 import Product from "@/components/Product.vue";

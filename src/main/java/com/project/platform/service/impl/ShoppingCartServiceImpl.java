@@ -8,7 +8,6 @@ import com.project.platform.exception.CustomException;
 import com.project.platform.mapper.ProductMapper;
 import com.project.platform.mapper.ShoppingCartMapper;
 import com.project.platform.service.ProductOrderService;
-import com.project.platform.service.ProductService;
 import com.project.platform.service.ShoppingCartService;
 import com.project.platform.utils.CurrentUserThreadLocal;
 import jakarta.annotation.Resource;

@@ -1,7 +1,6 @@
 package com.project.platform.mapper;
 
 import com.project.platform.entity.ProductBrowsingHistory;
-import com.project.platform.entity.ProductCollect;
 import com.project.platform.vo.ValueNameVO;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;

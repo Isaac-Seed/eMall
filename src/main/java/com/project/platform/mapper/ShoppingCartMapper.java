@@ -1,6 +1,5 @@
 package com.project.platform.mapper;
 
-import com.project.platform.entity.ProductCollect;
 import com.project.platform.entity.ShoppingCart;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
@@ -28,6 +27,7 @@ public interface ShoppingCartMapper {
 
     @Select("SELECT * FROM shopping_cart WHERE product_id = #{productId} and user_id= #{userId}")
     ShoppingCart selectByProductIdAndUserId(Integer productId, Integer userId);
+
     @Select("DELETE FROM shopping_cart WHERE user_id= #{userId}")
     boolean removeByUserId( Integer userId);
 

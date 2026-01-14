@@ -126,7 +126,6 @@
 
 <script setup>
 import request from "@/utils/http.js";
-import {Check, Close, Delete, Edit, Refresh, Plus, Search} from '@element-plus/icons-vue'
 import {ref, toRaw} from "vue";
 import {ElMessage, ElMessageBox} from "element-plus";
 
