@@ -21,7 +21,7 @@
         <!-- 由 index.js 的 getRoutes() 定义寻址路径 -->
         <el-menu-item index="/admin/admin" v-if="currentUser.type === 'ADMIN'">
           <el-icon>
-            <User/>
+            <lock/>
           </el-icon>
           <span>管理员视图</span>
         </el-menu-item>
@@ -40,19 +40,37 @@
           <span>店铺视图</span>
         </el-menu-item>
 
+        <!-- 商品管理栏位 -->
         <el-sub-menu index="1">
+
           <template #title>
             <el-icon>
               <Picture/>
             </el-icon>
             <span>商品管理</span>
           </template>
+
           <el-menu-item index="/admin/productType" v-if="currentUser.type === 'ADMIN'">
             <el-icon>
               <Folder/>
             </el-icon>
             <span>商品分类</span>
           </el-menu-item>
+
+          <el-menu-item index="/admin/productCollect" v-if="currentUser.type==='ADMIN'">
+            <el-icon>
+              <Star/>
+            </el-icon>
+            <span>商品收藏</span>
+          </el-menu-item>
+
+          <el-menu-item index="/admin/productBrowsingHistory" v-if="currentUser.type==='ADMIN'">
+            <el-icon>
+              <View/>
+            </el-icon>
+            <span>商品浏览历史</span>
+          </el-menu-item>
+
         </el-sub-menu>
 
       </el-menu>
@@ -110,7 +128,7 @@ import router from "@/router/index.js";
 import {ElMessage} from "element-plus";
 import {useRoute} from 'vue-router';
 import {HomeOutlined} from "@ant-design/icons-vue";
-import {Folder, Picture, Shop, User} from '@element-plus/icons-vue'
+import {Folder, Lock, Picture, Shop, Unlock, User} from '@element-plus/icons-vue'
 import "@/styles/admin.css";
 
 const isUserLogin = ref(tools.isLogin())

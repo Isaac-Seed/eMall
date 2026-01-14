@@ -85,6 +85,18 @@ function getRoutes() {
                     name: 'admin-productType',
                     component: () =>
                         import('../views/admin/ProductTypeManage.vue')
+                },
+                {
+                    path: 'productCollect',
+                    name: 'admin-productCollect',
+                    component: () =>
+                        import('../views/admin/productCollectManage.vue')
+                },
+                {
+                    path: 'productBrowsingHistory',
+                    name: 'admin-productBrowsingHistory',
+                    component: () =>
+                        import ('../views/admin/ProductBrowsingHistoryManage.vue')
                 }
             ]
         },
