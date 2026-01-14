@@ -42,7 +42,13 @@ function getRoutes() {
                     name: "user-balanceInfo",
                     component: () =>
                         import ('../views/BalanceInfo.vue')
-                }
+                },
+                {
+                    path: 'productDetails/:id',
+                    name: 'user-productDetails',
+                    component: () => import('../views/front/ProductDetails.vue')
+                },
+
             ]
         },
         {
