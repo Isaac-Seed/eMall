@@ -87,6 +87,24 @@
           <span>收货地址</span>
         </el-menu-item>
 
+        <el-sub-menu index="2">
+
+          <template #title>
+            <el-icon>
+              <Tickets/>
+            </el-icon>
+            <span>订单管理</span>
+          </template>
+          <el-menu-item index="/admin/productOrder">
+            <el-icon>
+              <Tickets/>
+            </el-icon>
+            <span>商品订单</span>
+          </el-menu-item>
+
+        </el-sub-menu>
+
+
       </el-menu>
     </el-aside>
     <el-container>
