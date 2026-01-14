@@ -20,10 +20,35 @@ function getRoutes() {
                 //  最终页面 = 父路由的 component + 当前子路由的 component
                 {
                     path: 'index',
-                    name: 'index',
+                    name: 'front-index',
                     //  懒加载，访问时才 import
                     component: () =>
                         import('../views/front/Index.vue')
+                },
+                {
+                    path: 'productDetails/:id',
+                    name: 'front-productDetails',
+                    component: () => import('../views/front/ProductDetails.vue')
+                },
+                {
+                    path: 'personalCenter',
+                    name: 'front-personalCenter',
+                    component: () => import('../views/front/PersonalCenter.vue')
+                },
+                {
+                    path: 'productList',
+                    name: 'front-productList',
+                    component: () => import('../views/front/ProductList.vue')
+                },
+                {
+                    path: 'shoppingCart',
+                    name: 'front-shoppingCart',
+                    component: () => import('../views/front/ShoppingCart.vue')
+                },
+                {
+                    path: 'productOrder',
+                    name: 'front-ProductOrder',
+                    component: () => import('../views/front/ProductOrder.vue')
                 },
                 {
                     path: 'editCurrentUser',
@@ -42,26 +67,6 @@ function getRoutes() {
                     name: "user-balanceInfo",
                     component: () =>
                         import ('../views/BalanceInfo.vue')
-                },
-                {
-                    path: 'productDetails/:id',
-                    name: 'user-productDetails',
-                    component: () => import('../views/front/ProductDetails.vue')
-                },
-                {
-                    path: 'personalCenter',
-                    name: 'user-personalCenter',
-                    component: () => import('../views/front/PersonalCenter.vue')
-                },
-                {
-                    path: 'productList',
-                    name: 'user-productList',
-                    component: () => import('../views/front/ProductList.vue')
-                },
-                {
-                    path: 'shoppingCart',
-                    name: 'user-shoppingCart',
-                    component: () => import('../views/front/ShoppingCart.vue')
                 },
 
             ]
