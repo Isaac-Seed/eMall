@@ -95,12 +95,22 @@
             </el-icon>
             <span>订单管理</span>
           </template>
+
+<!--          <el-menu-item index="/admin/productOrder" v-if="currentUser.type==='ADMIN'>-->
           <el-menu-item index="/admin/productOrder">
             <el-icon>
               <Tickets/>
             </el-icon>
             <span>商品订单</span>
           </el-menu-item>
+
+          <el-menu-item index="/admin/productOrderEvaluate"  v-if="currentUser.type==='ADMIN'">
+            <el-icon>
+              <Edit/>
+            </el-icon>
+            <span>订单评价</span>
+          </el-menu-item>
+
 
         </el-sub-menu>
 

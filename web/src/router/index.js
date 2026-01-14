@@ -115,6 +115,12 @@ function getRoutes() {
                     name: 'admin-productOrder',
                     component: () =>
                         import ('../views/admin/ProductOrderManage.vue')
+                },
+                {
+                    path: 'productOrderEvaluate',
+                    name: 'admin-productOrderEvaluate',
+                    component: () =>
+                        import ('../views/admin/ProductOrderEvaluateManage.vue')
                 }
             ]
         },
