@@ -97,6 +97,12 @@ function getRoutes() {
                     name: 'admin-productBrowsingHistory',
                     component: () =>
                         import ('../views/admin/ProductBrowsingHistoryManage.vue')
+                },
+                {
+                    path: 'product',
+                    name: 'admin-product',
+                    component: () =>
+                        import ('../views/admin/ProductManage.vue')
                 }
             ]
         },

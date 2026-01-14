@@ -71,6 +71,13 @@
             <span>商品浏览历史</span>
           </el-menu-item>
 
+          <el-menu-item index="/admin/product">
+            <el-icon>
+              <goods/>
+            </el-icon>
+            <span>商品信息</span>
+          </el-menu-item>
+
         </el-sub-menu>
 
       </el-menu>
@@ -128,7 +135,7 @@ import router from "@/router/index.js";
 import {ElMessage} from "element-plus";
 import {useRoute} from 'vue-router';
 import {HomeOutlined} from "@ant-design/icons-vue";
-import {Folder, Lock, Picture, Shop, Unlock, User} from '@element-plus/icons-vue'
+import {Folder, Goods, Lock, Picture, Shop, Unlock, User} from '@element-plus/icons-vue'
 import "@/styles/admin.css";
 
 const isUserLogin = ref(tools.isLogin())
