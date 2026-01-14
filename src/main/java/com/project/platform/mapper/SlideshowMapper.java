@@ -19,9 +19,9 @@ public interface SlideshowMapper {
     @Select("SELECT * FROM slideshow")
     List<Slideshow> list();
 
-    int insert(Slideshow entity);
+    int insert(Slideshow ss);
 
-    int updateById(Slideshow entity);
+    int updateById(Slideshow ss);
 
     boolean removeByIds(List<Integer> ids);
 

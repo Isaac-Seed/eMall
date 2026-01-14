@@ -20,9 +20,9 @@ public interface AdminMapper {
     @Select("SELECT * FROM admin")
     List<Admin> list();
 
-    int insert(Admin entity);
+    int insert(Admin admin);
 
-    int updateById(Admin entity);
+    int updateById(Admin admin);
 
     boolean removeByIds(List<Integer> ids);
 

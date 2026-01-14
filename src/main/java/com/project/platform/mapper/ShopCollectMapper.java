@@ -20,9 +20,9 @@ public interface ShopCollectMapper {
     @Select("SELECT * FROM shop_collect")
     List<ShopCollect> list();
 
-    int insert(ShopCollect entity);
+    int insert(ShopCollect sc);
 
-    int updateById(ShopCollect entity);
+    int updateById(ShopCollect sc);
 
     boolean removeByIds(List<Integer> ids);
 

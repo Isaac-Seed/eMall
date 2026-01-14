@@ -76,12 +76,13 @@ function getRoutes() {
             name: 'admin',
             component: AdminLayout,
             redirect: "/admin/home",
-            children: [{
+            children: [
+                {
                 path: "home",
                 name: "admin-home",
                 component: () =>
                     import ('../views/admin/Home.vue')
-            },
+                },
                 {
                     path: 'editCurrentUser',
                     name: 'admin-editCurrentUser',

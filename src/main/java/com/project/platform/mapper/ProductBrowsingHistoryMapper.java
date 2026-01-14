@@ -21,9 +21,9 @@ public interface ProductBrowsingHistoryMapper {
     @Select("SELECT * FROM product_browsing_history")
     List<ProductBrowsingHistory> list();
 
-    int insert(ProductBrowsingHistory entity);
+    int insert(ProductBrowsingHistory pbh);
 
-    int updateById(ProductBrowsingHistory entity);
+    int updateById(ProductBrowsingHistory pbh);
 
     boolean removeByIds(List<Integer> ids);
 

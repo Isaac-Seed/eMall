@@ -9,7 +9,6 @@ import java.util.Map;
 
 
 public interface ProductOrderMapper {
-
     List<ProductOrder> queryPage(Integer offset, Integer pageSize, @Param("query") Map<String, Object> query);
 
     int queryCount(@Param("query") Map<String, Object> query);
@@ -20,12 +19,11 @@ public interface ProductOrderMapper {
     @Select("SELECT * FROM product_order")
     List<ProductOrder> list();
 
-    int insert(ProductOrder entity);
+    int insert(ProductOrder po);
 
-    int updateById(ProductOrder entity);
+    int updateById(ProductOrder po);
 
     boolean removeByIds(List<Integer> ids);
-
     /**
      * 查询最近已完成
      *
@@ -34,7 +32,6 @@ public interface ProductOrderMapper {
      */
     @Select("SELECT * FROM product_order WHERE status='已完成' and  create_time >= DATE_SUB(NOW(), INTERVAL #{day} DAY) ")
     List<ProductOrder> selectRecentlyCompleted(Integer day);
-
     @Select("SELECT * FROM product_order WHERE shop_id= #{shopId} and status='已完成' and  create_time >= DATE_SUB(NOW(), INTERVAL #{day} DAY) ")
     List<ProductOrder> selectRecentlyCompletedByShopId(Integer day, Integer shopId);
 

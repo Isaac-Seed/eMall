@@ -20,9 +20,9 @@ public interface AdvertisingMapper {
     @Select("SELECT * FROM advertising")
     List<Advertising> list();
 
-    int insert(Advertising entity);
+    int insert(Advertising ad);
 
-    int updateById(Advertising entity);
+    int updateById(Advertising ad);
 
     boolean removeByIds(List<Integer> ids);
 

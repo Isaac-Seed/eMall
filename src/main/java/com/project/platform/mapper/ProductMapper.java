@@ -10,6 +10,7 @@ import java.util.Map;
 
 
 public interface ProductMapper {
+
     List<Product> queryPage(Integer offset, Integer pageSize, @Param("query") Map<String, Object> query);
 
     int queryCount(@Param("query") Map<String, Object> query);
@@ -20,9 +21,9 @@ public interface ProductMapper {
     @Select("SELECT * FROM product")
     List<Product> list();
 
-    int insert(Product entity);
+    int insert(Product product);
 
-    int updateById(Product entity);
+    int updateById(Product product);
 
     boolean removeByIds(List<Integer> ids);
 

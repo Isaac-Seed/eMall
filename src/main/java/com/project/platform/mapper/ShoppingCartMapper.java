@@ -20,9 +20,9 @@ public interface ShoppingCartMapper {
     @Select("SELECT * FROM shopping_cart")
     List<ShoppingCart> list();
 
-    int insert(ShoppingCart entity);
+    int insert(ShoppingCart sc);
 
-    int updateById(ShoppingCart entity);
+    int updateById(ShoppingCart sc);
 
     boolean removeByIds(List<Integer> ids);
 

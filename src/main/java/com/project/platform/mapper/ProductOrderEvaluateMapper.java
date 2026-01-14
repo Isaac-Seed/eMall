@@ -20,9 +20,9 @@ public interface ProductOrderEvaluateMapper {
     @Select("SELECT * FROM product_order_evaluate")
     List<ProductOrderEvaluate> list();
 
-    int insert(ProductOrderEvaluate entity);
+    int insert(ProductOrderEvaluate poe);
 
-    int updateById(ProductOrderEvaluate entity);
+    int updateById(ProductOrderEvaluate poe);
 
     boolean removeByIds(List<Integer> ids);
 

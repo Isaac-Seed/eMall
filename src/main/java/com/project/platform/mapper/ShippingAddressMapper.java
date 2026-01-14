@@ -19,9 +19,9 @@ public interface ShippingAddressMapper {
     @Select("SELECT * FROM shipping_address")
     List<ShippingAddress> list();
 
-    int insert(ShippingAddress entity);
+    int insert(ShippingAddress sa);
 
-    int updateById(ShippingAddress entity);
+    int updateById(ShippingAddress sa);
 
     boolean removeByIds(List<Integer> ids);
 

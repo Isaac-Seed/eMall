@@ -20,9 +20,9 @@ public interface ProductCollectMapper {
     @Select("SELECT * FROM product_collect")
     List<ProductCollect> list();
 
-    int insert(ProductCollect entity);
+    int insert(ProductCollect pc);
 
-    int updateById(ProductCollect entity);
+    int updateById(ProductCollect pc);
 
     boolean removeByIds(List<Integer> ids);
 
