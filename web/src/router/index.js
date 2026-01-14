@@ -53,6 +53,11 @@ function getRoutes() {
                     name: 'user-personalCenter',
                     component: () => import('../views/front/PersonalCenter.vue')
                 },
+                {
+                    path: 'productList',
+                    name: 'user-productList',
+                    component: () => import('../views/front/ProductList.vue')
+                },
 
 
             ]
