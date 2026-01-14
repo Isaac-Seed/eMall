@@ -103,6 +103,12 @@ function getRoutes() {
                     name: 'admin-product',
                     component: () =>
                         import ('../views/admin/ProductManage.vue')
+                },
+                {
+                    path: 'shippingAddress',
+                    name: 'admin-shippingAddress',
+                    component: () =>
+                        import ('../views/admin/ShippingAddressManage.vue')
                 }
             ]
         },

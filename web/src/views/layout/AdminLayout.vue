@@ -80,6 +80,13 @@
 
         </el-sub-menu>
 
+        <el-menu-item index="/admin/shippingAddress" v-if="currentUser.type==='ADMIN'">
+          <el-icon>
+            <AddLocation/>
+          </el-icon>
+          <span>收货地址</span>
+        </el-menu-item>
+
       </el-menu>
     </el-aside>
     <el-container>
