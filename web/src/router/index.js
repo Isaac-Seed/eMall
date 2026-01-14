@@ -58,7 +58,11 @@ function getRoutes() {
                     name: 'user-productList',
                     component: () => import('../views/front/ProductList.vue')
                 },
-
+                {
+                    path: 'shoppingCart',
+                    name: 'user-shoppingCart',
+                    component: () => import('../views/front/ShoppingCart.vue')
+                },
 
             ]
         },
