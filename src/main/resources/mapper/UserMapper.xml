@@ -57,7 +57,7 @@ suffixOverrides="," 自动清除末尾的 ,
             <if test="tel != null">tel,</if>
             <if test="email != null">email,</if>
             <if test="status != null">`status`,</if>
-            <if test="createTime != null">create_time,</if>
+            <if test="balance != null">balance,</if>
         </trim>
         values
         <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -68,7 +68,7 @@ suffixOverrides="," 自动清除末尾的 ,
             <if test="tel != null">#{tel},</if>
             <if test="email != null">#{email},</if>
             <if test="status != null">#{status},</if>
-            <if test="createTime != null">#{createTime},</if>
+            <if test="balance != null">#{balance},</if>
         </trim>
     </insert>
 
@@ -97,8 +97,8 @@ suffixOverrides="," 自动清除末尾的 ,
             <if test="status != null">
                 `status` = #{status},
             </if>
-            <if test="createTime != null">
-                create_time = #{createTime},
+            <if test="balance != null">
+                balance = #{balance},
             </if>
         </set>
         where id = #{id}

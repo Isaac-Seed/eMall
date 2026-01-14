@@ -20,6 +20,8 @@ public class User {
 
     private String status;
 
+    private Float balance;
+
     private LocalDateTime createTime;
 
     /// alt + Ins
@@ -86,6 +88,14 @@ public class User {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public Float getBalance() {
+        return balance;
+    }
+
+    public void setBalance(Float balance) {
+        this.balance = balance;
     }
 
     public LocalDateTime getCreateTime() {

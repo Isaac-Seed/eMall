@@ -20,7 +20,7 @@ function getRoutes() {
                 //  最终页面 = 父路由的 component + 当前子路由的 component
                 {
                     path: 'index',
-                    name: 'Index',
+                    name: 'index',
                     //  懒加载，访问时才 import
                     component: () =>
                         import('../views/front/Index.vue')
@@ -36,6 +36,12 @@ function getRoutes() {
                     name: 'user-editPassword',
                     component: () =>
                         import ('../views/EditPassword.vue')
+                },
+                {
+                    path: "balanceInfo",
+                    name: "user-balanceInfo",
+                    component: () =>
+                        import ('../views/BalanceInfo.vue')
                 }
             ]
         },

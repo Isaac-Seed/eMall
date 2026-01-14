@@ -93,6 +93,8 @@ public class UserServiceImpl implements UserService {
     public void insert(User user) {
         //  判断用户是否重名
         checkName(user);
+        //  初始钱包为空
+        user.setBalance(0.0f);
         //  执行插入
         user.setCreateTime(LocalDateTime.now());
         //  没有密码则使用默认值
@@ -202,6 +204,34 @@ public class UserServiceImpl implements UserService {
         }
         //  "code" 为验证码，后续可以添加对应逻辑
         user.setPassword(retrievePasswordDTO.getPassword());
+        userMapper.updateById(user);
+    }
+
+    /**
+     * 充值
+     *
+     * @param userId
+     * @param amount
+     */
+
+    public void topUp(Integer userId, Float amount) {
+        User user = selectById(userId);
+        user.setBalance(user.getBalance() + amount);
+        userMapper.updateById(user);
+    }
+
+    /**
+     * 消费
+     *
+     * @param userId
+     * @param amount
+     */
+    public void consumption(Integer userId, Float amount) {
+        User user = selectById(userId);
+        user.setBalance(user.getBalance() - amount);
+        if (user.getBalance() < 0) {
+            throw new CustomException("余额不足");
+        }
         userMapper.updateById(user);
     }
 

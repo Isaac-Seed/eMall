@@ -2,6 +2,7 @@ package com.project.platform.controller;
 
 import com.project.platform.entity.User;
 import com.project.platform.service.UserService;
+import com.project.platform.utils.CurrentUserThreadLocal;
 import com.project.platform.vo.PageVO;
 import com.project.platform.vo.ResponseVO;
 import jakarta.annotation.Resource;
@@ -102,6 +103,13 @@ public class UserController {
     @DeleteMapping("delBatch")
     public ResponseVO delBatch(@RequestBody List<Integer> ids){
         userService.removeByIds(ids);
+        return ResponseVO.ok();
+    }
+
+    @PostMapping("/topUp/{amount}")
+    public ResponseVO topUp(@PathVariable Float amount) {
+        Integer userId = CurrentUserThreadLocal.getCurrentUser().getId();
+        userService.topUp(userId, amount);
         return ResponseVO.ok();
     }
 

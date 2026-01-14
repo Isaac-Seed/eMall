@@ -67,4 +67,9 @@ public interface UserService extends CommonService {
      */
     void removeByIds(List<Integer> ids);
 
+    void topUp(Integer userId, Float amount);
+
+    void consumption(Integer userId, Float amount);
+
+
 }
