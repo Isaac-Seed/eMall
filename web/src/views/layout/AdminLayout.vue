@@ -136,6 +136,13 @@
             <span>广告位</span>
           </el-menu-item>
 
+          <el-menu-item index="/admin/slideshow">
+            <el-icon>
+              <Picture/>
+            </el-icon>
+            <span>轮播图</span>
+          </el-menu-item>
+
         </el-sub-menu>
 
       </el-menu>

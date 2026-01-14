@@ -133,6 +133,12 @@ function getRoutes() {
                     name: 'admin-advertising',
                     component: () =>
                         import ('../views/admin/AdvertisingManager.vue')
+                },
+                {
+                    path: 'slideshow',
+                    name: 'admin-slideshow',
+                    component: () =>
+                        import ('../views/admin/SlideshowManage.vue')
                 }
             ]
         },
