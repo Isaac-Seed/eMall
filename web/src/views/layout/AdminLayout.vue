@@ -120,6 +120,24 @@
           <span>店铺收藏</span>
         </el-menu-item>
 
+        <el-sub-menu index="3" v-if="currentUser.type==='ADMIN'">
+
+          <template #title>
+            <el-icon>
+              <DataAnalysis/>
+            </el-icon>
+            <span>营销管理</span>
+          </template>
+
+          <el-menu-item index="/admin/advertising">
+            <el-icon>
+              <DataBoard/>
+            </el-icon>
+            <span>广告位</span>
+          </el-menu-item>
+
+        </el-sub-menu>
+
       </el-menu>
     </el-aside>
     <el-container>

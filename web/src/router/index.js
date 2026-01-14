@@ -127,6 +127,12 @@ function getRoutes() {
                     name: 'admin-shopCollect',
                     component: () =>
                         import ('../views/admin/ShopCollectManage.vue')
+                },
+                {
+                    path: 'advertising',
+                    name: 'admin-advertising',
+                    component: () =>
+                        import ('../views/admin/AdvertisingManager.vue')
                 }
             ]
         },
