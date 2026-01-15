@@ -200,8 +200,9 @@ import router from "@/router/index.js";
 import {ElMessage} from "element-plus";
 import {useRoute} from 'vue-router';
 import {HomeOutlined} from "@ant-design/icons-vue";
-import {Folder, Goods, Lock, Picture, Shop, Unlock, User} from '@element-plus/icons-vue'
+import {Folder, Goods, Lock, Picture, Shop, User} from '@element-plus/icons-vue'
 import "@/styles/admin.css";
+import {userStore} from "@/store/user.js";
 
 const isUserLogin = ref(tools.isLogin())
 const currentUser = ref(tools.getCurrentUser())

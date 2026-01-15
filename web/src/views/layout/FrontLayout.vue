@@ -55,11 +55,13 @@
 </template>
 
 <script setup>
+
 import tools from "@/utils/tools.js";
 import {ref} from "vue";
 import router from "@/router/index.js";
 import {ElMessage} from "element-plus";
 import {useRoute} from "vue-router";
+import {userStore} from "@/store/user.js";
 
 const isUserLogin = ref(tools.isLogin())
 const currentUser = ref(tools.getCurrentUser())

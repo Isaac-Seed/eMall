@@ -9,6 +9,7 @@ import java.util.Map;
 
 
 public interface ShopCollectMapper {
+
     List<ShopCollect> queryPage(Integer offset, Integer pageSize, @Param("query") Map<String, Object> query);
 
     int queryCount(@Param("query") Map<String, Object> query);

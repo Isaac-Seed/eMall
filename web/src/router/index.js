@@ -13,7 +13,7 @@ function getRoutes() {
             path: '/',  //  浏览器地址栏里的 URL 路径
             name: 'front',  //  路由的全局 唯一 标识，用于跳转，如 router.push({ name:'xxx' })
             component: FrontLayout, //  当前路径要渲染的 Vue 组件，不是最终页面
-            redirect: '/index', //  路径重定向规则（ path 本身不是页面，所以需要一个默认子页面）
+            redirect: '/index', //  路径重定向规则（ path 本身不是页面，所以需要一个默认 child 页面）
             //  嵌套路由（子路由）
             children: [
                 //  子路由继承 父路径、父组件，并在父组件的 <router-view /> 中渲染
@@ -180,17 +180,20 @@ function getRoutes() {
             name: "login",
             component: () =>
                 import ('../views/Login.vue')
-        }, {
+        },
+        {
             path: "/register",
             name: "register",
             component: () =>
                 import ('../views/Register.vue')
-        }, {
+        },
+        {
             path: "/retrievePassword",
             name: "front-retrievePassword",
             component: () =>
                 import ('../views/RetrievePassword.vue')
-        }];
+        }
+        ];
     defaultRoutes.push({
         path: '/:pathMatch(.*)*',
         name: 'NotFound',

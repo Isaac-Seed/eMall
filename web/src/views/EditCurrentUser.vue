@@ -66,7 +66,10 @@
     </el-card>
   </div>
 </template>
+
+
 <script setup>
+
 import {ref} from 'vue';
 import utils from "@/utils/tools.js";
 import MyUpLoad from "@/components/MyUpload.vue";
@@ -81,11 +84,12 @@ function load() {
   formData.value = utils.getCurrentUser();
 }
 
-
 function handleSubmit() {
+  /* 后端 数据库 修改数据 */
   http.post('/common/updateCurrentUser', formData.value).then(res => {
     http.get("/common/currentUser").then(res1 => {
       let currentUser = res1.data;
+      /* 本地存储 修改数据 */
       localStorage.setItem("currentUser", JSON.stringify(currentUser));
       ElMessage({
         message: '修改成功',
@@ -93,5 +97,6 @@ function handleSubmit() {
       });
     })
   });
-};
+}
+
 </script>

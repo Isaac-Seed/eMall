@@ -54,6 +54,16 @@ public class ProductTypeController {
     }
 
     /**
+     * 列表
+     *
+     * @return
+     */
+    @GetMapping("list")
+    public ResponseVO<List<ProductType>> list() {
+        return ResponseVO.ok(ptService.list());
+    }
+
+    /**
      * 新增产品
      * @param pt
      * @return

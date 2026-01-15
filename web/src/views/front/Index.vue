@@ -12,7 +12,7 @@
             <el-space>
               <img src="@/assets/logo.png" width="100%" style="width: 40px">
               <el-space direction="vertical" style="width: 100%" size="small">
-                <h2 style="font-style: oblique; ">在线商城系统</h2>
+                <h2 style="font-style: normal; ">电子商城</h2>
               </el-space>
             </el-space>
             &nbsp; &nbsp; &nbsp;

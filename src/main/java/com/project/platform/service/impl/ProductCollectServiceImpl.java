@@ -44,24 +44,24 @@ public class ProductCollectServiceImpl implements ProductCollectService {
     }
 
     @Override
-    public void insert(ProductCollect entity) {
+    public void insert(ProductCollect pc) {
         if (!CurrentUserThreadLocal.getCurrentUser().getType().equals("USER")) {
             throw new CustomException("普通用户才允许收藏商品");
         }
-        entity.setUserId(CurrentUserThreadLocal.getCurrentUser().getId());
-        check(entity);
-        productCollectMapper.insert(entity);
+        pc.setUserId(CurrentUserThreadLocal.getCurrentUser().getId());
+        check(pc);
+        productCollectMapper.insert(pc);
     }
 
     @Override
-    public void updateById(ProductCollect entity) {
-        check(entity);
-        productCollectMapper.updateById(entity);
+    public void updateById(ProductCollect pc) {
+        check(pc);
+        productCollectMapper.updateById(pc);
     }
 
-    private void check(ProductCollect entity) {
-        ProductCollect productCollect = productCollectMapper.selectByProductIdAndUserId(entity.getProductId(), entity.getUserId());
-        if (productCollect != null && productCollect.getId() != entity.getId()) {
+    private void check(ProductCollect pc) {
+        ProductCollect productCollect = productCollectMapper.selectByProductIdAndUserId(pc.getProductId(), pc.getUserId());
+        if (productCollect != null && productCollect.getId() != pc.getId()) {
             throw new CustomException("商品已经收藏过了");
         }
 

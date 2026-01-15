@@ -62,24 +62,24 @@ public class ProductCollectController {
     /**
      * 新增
      *
-     * @param entity
+     * @param pc
      * @return
      */
     @PostMapping("add")
-    public ResponseVO<ProductCollect> add(@RequestBody ProductCollect entity) {
-        productCollectService.insert(entity);
-        return ResponseVO.ok(entity);
+    public ResponseVO<ProductCollect> add(@RequestBody ProductCollect pc) {
+        productCollectService.insert(pc);
+        return ResponseVO.ok(pc);
     }
 
     /**
      * 更新
      *
-     * @param entity
+     * @param pc
      * @return
      */
     @PutMapping("update")
-    public ResponseVO update(@RequestBody ProductCollect entity) {
-        productCollectService.updateById(entity);
+    public ResponseVO update(@RequestBody ProductCollect pc) {
+        productCollectService.updateById(pc);
         return ResponseVO.ok();
     }
 

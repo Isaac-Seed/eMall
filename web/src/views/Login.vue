@@ -3,7 +3,7 @@
     <el-card class="box-card">
       <el-space direction="vertical" style="width: 100%" size="large">
         <el-space>
-          <img src="../assets/logo.png" width="100%" style="width: 55px">
+<!--          <img src="../assets/logo.png" width="100%" style="width: 55px">-->
           <el-space direction="vertical" style="width: 100%" size="small">
             <h2 style="font-style: normal">电子商城</h2>
             <span style="font-style: normal;font-size: 15px">eMall</span>

@@ -5,7 +5,7 @@
         <!-- 变量名前的 ":" 意为动态绑定，语法糖，省略了之前的 v-bind（ @ 同理，省略 v-on ） -->
         <!-- 通俗来讲，":" 后的变量被当成「当前组件作用域中的 JavaScript 表达式」来求值，否则默认为 string -->
         <el-form ref="searchFormComponents" :model="searchForm" inline>
-          <el-form-item label="产品名" prop="name">
+          <el-form-item label="产品种类" prop="name">
             <el-input v-model="searchForm.name" clearable/>
           </el-form-item>
           <el-form-item>
@@ -38,8 +38,8 @@
         >
           <el-table-column type="selection" width="45"/>
           <el-table-column property="id" label="id" width="150"/>
-          <el-table-column property="name" label="产品名"/>
-          <el-table-column property="remark" label="产品备注" width="750"/>
+          <el-table-column property="name" label="产品种类"/>
+          <el-table-column property="remark" label="备注" width="750"/>
           <el-table-column property="createTime" label="创建时间" width="120"/>
           <el-table-column label="操作" width="200" fixed="right">
             <template #default="scope">
@@ -69,7 +69,7 @@
     >
       <el-form ref="formRef" :model="formData" label-width="100">
 
-        <el-form-item label="产品名" prop="name"
+        <el-form-item label="产品种类" prop="name"
                       :rules="[{required:true,message:'不能为空',trigger:['blur','change']}]"
         >
           <el-input v-model="formData.name"/>
