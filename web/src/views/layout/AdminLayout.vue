@@ -202,11 +202,14 @@ import {useRoute} from 'vue-router';
 import {HomeOutlined} from "@ant-design/icons-vue";
 import {Folder, Goods, Lock, Picture, Shop, User} from '@element-plus/icons-vue'
 import "@/styles/admin.css";
-import {userStore} from "@/store/user.js";
+import {useUserStore} from "@/store/user.js";
 
 const isUserLogin = ref(tools.isLogin())
-const currentUser = ref(tools.getCurrentUser())
 const activeIndex = ref(useRoute().path)
+
+const userStore = useUserStore()
+const currentUser = userStore.userInfo
+userStore.setUserInfo(tools.getCurrentUser())
 
 if (currentUser.value === null) {
   window.location.href = "/login"

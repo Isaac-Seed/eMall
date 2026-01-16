@@ -75,8 +75,10 @@ import utils from "@/utils/tools.js";
 import MyUpLoad from "@/components/MyUpload.vue";
 import {ElMessage} from 'element-plus';
 import http from "@/utils/http.js";
+import {useUserStore} from "@/store/user.js";
 
 const formData = ref({});
+const userStore = useUserStore();
 
 load();
 
@@ -89,6 +91,7 @@ function handleSubmit() {
   http.post('/common/updateCurrentUser', formData.value).then(res => {
     http.get("/common/currentUser").then(res1 => {
       let currentUser = res1.data;
+      userStore.setUserInfo(currentUser);
       /* 本地存储 修改数据 */
       localStorage.setItem("currentUser", JSON.stringify(currentUser));
       ElMessage({

@@ -1,12 +1,17 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 
-export const userStore = defineStore('user', () => {
+export const useUserStore = defineStore('user', () => {
 
-    const currentUser = ref();
+    const userInfo = ref();
+
+    function setUserInfo(user){
+        userInfo.value = user;
+    }
 
     return {
-        currentUser
+        userInfo,
+        setUserInfo
     }
 
 })

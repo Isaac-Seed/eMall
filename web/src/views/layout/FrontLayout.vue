@@ -61,10 +61,13 @@ import {ref} from "vue";
 import router from "@/router/index.js";
 import {ElMessage} from "element-plus";
 import {useRoute} from "vue-router";
-import {userStore} from "@/store/user.js";
+import {useUserStore} from "@/store/user.js";
 
 const isUserLogin = ref(tools.isLogin())
-const currentUser = ref(tools.getCurrentUser())
+
+const userStore = useUserStore()
+const currentUser = userStore.userInfo
+userStore.setUserInfo(tools.getCurrentUser())
 
 if (currentUser.value === null) {
   window.location.href = "/login"
