@@ -19,21 +19,21 @@
         </el-menu-item>
 
         <!-- 由 index.js 的 getRoutes() 定义寻址路径 -->
-        <el-menu-item index="/admin/admin" v-if="currentUser.type === 'ADMIN'">
+        <el-menu-item index="/admin/admin" v-if="userStore.userInfo.type === 'ADMIN'">
           <el-icon>
             <lock/>
           </el-icon>
           <span>管理员视图</span>
         </el-menu-item>
 
-        <el-menu-item index="/admin/user" v-if="currentUser.type === 'ADMIN'">
+        <el-menu-item index="/admin/user" v-if="userStore.userInfo.type === 'ADMIN'">
           <el-icon>
             <User/>
           </el-icon>
           <span>用户视图</span>
         </el-menu-item>
 
-        <el-menu-item index="/admin/shop" v-if="currentUser.type === 'ADMIN'">
+        <el-menu-item index="/admin/shop" v-if="userStore.userInfo.type === 'ADMIN'">
           <el-icon>
             <Shop/>
           </el-icon>
@@ -50,21 +50,21 @@
             <span>商品管理</span>
           </template>
 
-          <el-menu-item index="/admin/productType" v-if="currentUser.type === 'ADMIN'">
+          <el-menu-item index="/admin/productType" v-if="userStore.userInfo.type === 'ADMIN'">
             <el-icon>
               <Folder/>
             </el-icon>
             <span>商品分类</span>
           </el-menu-item>
 
-          <el-menu-item index="/admin/productCollect" v-if="currentUser.type==='ADMIN'">
+          <el-menu-item index="/admin/productCollect" v-if="userStore.userInfo.type==='ADMIN'">
             <el-icon>
               <Star/>
             </el-icon>
             <span>商品收藏</span>
           </el-menu-item>
 
-          <el-menu-item index="/admin/productBrowsingHistory" v-if="currentUser.type==='ADMIN'">
+          <el-menu-item index="/admin/productBrowsingHistory" v-if="userStore.userInfo.type==='ADMIN'">
             <el-icon>
               <View/>
             </el-icon>
@@ -80,7 +80,7 @@
 
         </el-sub-menu>
 
-        <el-menu-item index="/admin/shippingAddress" v-if="currentUser.type==='ADMIN'">
+        <el-menu-item index="/admin/shippingAddress" v-if="userStore.userInfo.type==='ADMIN'">
           <el-icon>
             <AddLocation/>
           </el-icon>
@@ -96,15 +96,14 @@
             <span>订单管理</span>
           </template>
 
-<!--          <el-menu-item index="/admin/productOrder" v-if="currentUser.type==='ADMIN'>-->
-          <el-menu-item index="/admin/productOrder">
+          <el-menu-item index="/admin/productOrder" v-if="userStore.userInfo.type==='ADMIN'">
             <el-icon>
               <Tickets/>
             </el-icon>
             <span>商品订单</span>
           </el-menu-item>
 
-          <el-menu-item index="/admin/productOrderEvaluate"  v-if="currentUser.type==='ADMIN'">
+          <el-menu-item index="/admin/productOrderEvaluate"  v-if="userStore.userInfo.type==='ADMIN'">
             <el-icon>
               <Edit/>
             </el-icon>
@@ -113,14 +112,14 @@
 
         </el-sub-menu>
 
-        <el-menu-item index="/admin/shopCollect" v-if="currentUser.type==='ADMIN'">
+        <el-menu-item index="/admin/shopCollect" v-if="userStore.userInfo.type==='ADMIN'">
           <el-icon>
             <Star/>
           </el-icon>
           <span>店铺收藏</span>
         </el-menu-item>
 
-        <el-sub-menu index="3" v-if="currentUser.type==='ADMIN'">
+        <el-sub-menu index="3" v-if="userStore.userInfo.type==='ADMIN'">
 
           <template #title>
             <el-icon>
@@ -169,8 +168,8 @@
                   <div>
                     <el-space>
                       <el-avatar style="width: 30px;height: 30px;border-radius: 50%"
-                                 shape="square" :size="30" :src="currentUser.avatarUrl"></el-avatar>
-                      <span style="font-size: 16px">  {{ currentUser.username }}</span></el-space>
+                                 shape="square" :size="30" :src="userStore.userInfo.avatarUrl"></el-avatar>
+                      <span style="font-size: 16px">  {{ userStore.userInfo.username }}</span></el-space>
                   </div>
                   <template #dropdown>
                     <el-dropdown-menu>
@@ -208,13 +207,12 @@ const isUserLogin = ref(tools.isLogin())
 const activeIndex = ref(useRoute().path)
 
 const userStore = useUserStore()
-const currentUser = userStore.userInfo
 userStore.setUserInfo(tools.getCurrentUser())
 
-if (currentUser.value === null) {
+if (userStore.userInfo === null) {
   window.location.href = "/login"
 }
-if (currentUser.value && currentUser.value.type === 'USER') {
+if (userStore.userInfo && userStore.userInfo.type === 'USER') {
   router.push({path: "/"})
 }
 

@@ -27,8 +27,8 @@
                 <div>
                   <el-space>
                     <el-avatar style="width: 20px;height: 20px;border-radius: 50%"
-                               shape="square" :size="20" :src="currentUser.avatarUrl"></el-avatar>
-                    <span style="font-size: 16px">  {{ currentUser.username }}</span></el-space>
+                               shape="square" :size="20" :src="userStore.userInfo.avatarUrl"></el-avatar>
+                    <span style="font-size: 16px">  {{ userStore.userInfo.username }}</span></el-space>
                 </div>
                 <template #dropdown>
                   <el-dropdown-menu>
@@ -66,13 +66,12 @@ import {useUserStore} from "@/store/user.js";
 const isUserLogin = ref(tools.isLogin())
 
 const userStore = useUserStore()
-const currentUser = userStore.userInfo
 userStore.setUserInfo(tools.getCurrentUser())
 
-if (currentUser.value === null) {
+if (userStore.userInfo === null) {
   window.location.href = "/login"
 }
-if (currentUser.value && currentUser.value.type !== 'USER') {
+if (userStore.userInfo && userStore.userInfo.type !== 'USER') {
   router.push({path: "/admin"})
 }
 
